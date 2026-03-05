@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Graph Calculator</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h1>Graph Plotter</h1>
+
+<input id="equation" placeholder="Enter equation like x*x">
+
+<button onclick="plotGraph()">Plot</button>
+
+<canvas id="chart"></canvas>
+
+<script>
+
+function plotGraph(){
+
+let eq=document.getElementById("equation").value;
+
+let x=[]
+let y=[]
+
+for(let i=-10;i<=10;i++){
+
+x.push(i)
+
+y.push(eval(eq.replace(/x/g,i)))
+
+}
+
+new Chart(document.getElementById("chart"),{
+
+type:"line",
+
+data:{
+labels:x,
+datasets:[{
+label:"Graph",
+data:y
+}]
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
